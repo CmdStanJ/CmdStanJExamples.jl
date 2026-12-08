@@ -29,7 +29,7 @@ data = Dict("J" => 8,
   "tau" => 25)
 
 m = StanModel("schools8", eightschools)
-fit = stan(m; data, num_chains = 4)
+fit = stan(m; data)
 
 Chains(fit) |> display
 

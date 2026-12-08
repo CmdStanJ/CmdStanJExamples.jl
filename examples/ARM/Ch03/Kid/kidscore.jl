@@ -172,7 +172,7 @@ kiddata = Dict("N" => 434,
   "mom_iq_new" => 100)
 
 m = StanModel("kid", kid)
-fit = stan(m; data = kiddata, num_chains = 4)
+fit = stan(m; data = kiddata)
 
 s = DataFrame(stan_summary(fit))
 s[startswith.(s.name, "beta") .| (s.name .== "sigma"), [:name, :Mean, :StdDev, :R_hat]] |> display

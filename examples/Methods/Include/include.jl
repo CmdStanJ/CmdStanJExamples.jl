@@ -29,7 +29,7 @@ model {
 "
 m = StanModel("parse_and_include", bernoulli; include_paths = [@__DIR__])
 data = Dict("N" => 10, "y" => [0, 1, 0, 1, 0, 0, 0, 0, 0, 1])
-fit = stan(m; data, num_chains = 4)
+fit = stan(m; data)
 
 stan_summary(fit; print = true)
 @test mean(stan_variable(fit, :theta)) ≈ 0.33 rtol = 0.1

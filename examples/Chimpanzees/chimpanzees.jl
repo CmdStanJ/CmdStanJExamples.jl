@@ -29,7 +29,7 @@ model {
 "
 m6_1s = StanModel("m6.1s", stan6_1)
 data = (H = df.height, LL = df.leg_left, LR = df.leg_right, N = size(df, 1))
-fit = stan(m6_1s; data, num_chains = 4)
+fit = stan(m6_1s; data)
 
 ndf = DataFrame(fit; nested = true)
 ndf[1:10, :] |> display
@@ -40,7 +40,7 @@ d24 = d[in.(d.chain, Ref([2, 4])), Not([:chain, :draw])]
 mean.(eachcol(d24)) |> display
 
 # Start every chain at the same values.
-fit2 = stan(m6_1s; data, num_chains = 4, init = (a = 2.0, b = [1.0, 2.0], sigma = 1.0))
+fit2 = stan(m6_1s; data, init = (a = 2.0, b = [1.0, 2.0], sigma = 1.0))
 nt = namedtuple(fit2)
 vec(mean(nt.b; dims = 1)) |> display
 

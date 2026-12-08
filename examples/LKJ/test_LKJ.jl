@@ -53,11 +53,11 @@ generated quantities {
 data = (N = N, J = 3, y = Matrix(transpose(y)), Zero = zeros(3))
 
 fit1 = stan(StanModel("stan1_0s", stan1_0), Sample(num_samples = 9000); data,
-            num_chains = 4, output = OutputSettings(sig_figs = 18))
+            output = OutputSettings(sig_figs = 18))
 s1 = DataFrame(stan_summary(fit1))
 s1[startswith.(s1.name, "Omega") .| startswith.(s1.name, "sigma"), [:name, :Mean, :StdDev, :R_hat]] |> display
 
-fit2 = stan(StanModel("stan2_0s", stan2_0), Sample(num_samples = 9000); data, num_chains = 4)
+fit2 = stan(StanModel("stan2_0s", stan2_0), Sample(num_samples = 9000); data)
 s2 = DataFrame(stan_summary(fit2))
 s2[startswith.(s2.name, "sigma"), [:name, :Mean, :StdDev, :R_hat]] |> display
 

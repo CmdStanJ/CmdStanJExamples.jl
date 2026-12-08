@@ -38,7 +38,7 @@ data = (J = 8,
         sigma = [15.0, 10.0, 16.0, 11.0, 9.0, 11.0, 10.0, 18.0])
 
 m_schools = StanModel("eight_schools", stan_schools)
-fit = stan(m_schools, Sample(save_warmup = true); data, num_chains = 4)
+fit = stan(m_schools, Sample(save_warmup = true); data)
 
 dims = (; theta = [:school], theta_tilde = [:school], log_lik = [:school], y_hat = [:school])
 idata = inferencedata(fit; log_likelihood_var = :log_lik,

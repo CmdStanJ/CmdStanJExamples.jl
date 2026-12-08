@@ -18,7 +18,7 @@ data = (N = 10, y = [0, 1, 0, 1, 0, 0, 0, 0, 0, 1])
 
 # Compiled once; the executable is cached, so a new session doesn't rebuild it.
 m = StanModel("bernoulli", bernoulli)
-fit = stan(m, Sample(); data, num_chains = 4, seed = 123)
+fit = stan(m, Sample(); data, seed = 123)
 
 chns = Chains(fit)                     # MCMCChains
 chns |> display

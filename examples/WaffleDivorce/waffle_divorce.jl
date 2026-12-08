@@ -36,7 +36,7 @@ generated quantities {
 }
 "
 m5_1s = StanModel("m5.1s", stan5_1)
-fit = stan(m5_1s; data, num_chains = 4)
+fit = stan(m5_1s; data)
 
 nt = namedtuple(fit)
 post = (a = nt.a, bA = nt.bA, sigma = nt.sigma)

@@ -31,11 +31,11 @@ model {
   x_raw ~ std_normal(); // implies x ~ normal(0, exp(y/2))
 }
 "
-fit1 = stan(StanModel("diagnose_1", diagnose_1); num_chains = 4, seed = 1)
+fit1 = stan(StanModel("diagnose_1", diagnose_1); seed = 1)
 d1 = sampler_diagnostics(fit1; print = true)
 d1 |> display
 
-fit2 = stan(StanModel("diagnose_2", diagnose_2); num_chains = 4, seed = 1)
+fit2 = stan(StanModel("diagnose_2", diagnose_2); seed = 1)
 d2 = sampler_diagnostics(fit2; print = true)
 d2 |> display
 

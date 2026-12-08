@@ -11,7 +11,7 @@ ref = DataFrame(PosteriorDB.load(PosteriorDB.reference_posterior(post)))
 ref |> display
 
 m = StanModel("eight_schools_centered", code)
-fit = stan(m, Sample(delta = 0.95); data, num_chains = 4)
+fit = stan(m, Sample(delta = 0.95); data)
 
 ref_mu = mean(reduce(vcat, ref.mu))
 @test mean(stan_variable(fit, :mu)) ≈ ref_mu atol = 1.5

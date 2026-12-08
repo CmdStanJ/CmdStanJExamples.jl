@@ -26,7 +26,7 @@ generated quantities{
 data = Dict("N" => 3, "y" => [100, 950, 450])
 m = StanModel("generate_quantities", gq)
 
-fit = stan(m; data, num_chains = 4, seed = 1)
+fit = stan(m; data, seed = 1)
 gqs = stan(m, GenerateQuantities(fitted_params = fit); data, seed = 2)
 first(DataFrame(gqs), 5) |> display
 

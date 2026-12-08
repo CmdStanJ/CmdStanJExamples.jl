@@ -20,7 +20,7 @@ model {
 }
 "
 m = StanModel("binormal", binormal)
-fit = stan(m; num_chains = 4)
+fit = stan(m)
 
 Chains(fit) |> display
 

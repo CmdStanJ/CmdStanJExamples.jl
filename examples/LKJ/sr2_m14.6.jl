@@ -48,7 +48,7 @@ model{
     }
 }"
 m14_6s = StanModel("m14_6s", stan14_6)
-fit = stan(m14_6s; data, num_chains = 4)
+fit = stan(m14_6s; data)
 
 s = DataFrame(stan_summary(fit))
 s[findfirst(==("aE"), s.name):end, [:name, :Mean, :StdDev, Symbol("5%"), Symbol("95%"), :ESS_bulk, :R_hat]] |> display

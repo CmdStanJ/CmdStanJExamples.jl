@@ -23,8 +23,8 @@ data = Dict("N" => 10, "y" => [0, 1, 0, 1, 0, 0, 0, 0, 0, 1])
 m = StanModel("bernoulli2", bernoulli; tmpdir = mktempdir())
 method = Sample(num_warmup = 1000, num_samples = 1000, thin = 1,
                 save_warmup = true, delta = 0.85)
-fit1 = stan(m, method; data, num_chains = 4, seed = 1)
-fit2 = stan(m, method; data, num_chains = 4, seed = 2)
+fit1 = stan(m, method; data, seed = 1)
+fit2 = stan(m, method; data, seed = 2)
 
 fit1.output_files .|> basename |> display
 fit2.output_files .|> basename |> display

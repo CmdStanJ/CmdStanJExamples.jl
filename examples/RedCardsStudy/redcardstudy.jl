@@ -1,8 +1,8 @@
 # optional: needs RedCardData.csv (32 MB, from Stan.jl's Examples/RedCardsStudy) in this folder
 # Red cards study: within-chain parallelism with reduce_sum.
 #
-# Compares one process per chain with CmdStan's own chains and C++ threads.
-# The C++ threads need a model built with STAN_THREADS (set below).
+# Compares one process per chain with CmdStan's own chains and C++ threads
+# (models are built with STAN_THREADS by default).
 using CmdstanJ, CSV, DataFrames, Statistics, Test
 
 rcd = CSV.read(joinpath(@__DIR__, "RedCardData.csv"), DataFrame; missingstring = "NA")
@@ -54,9 +54,8 @@ model {
                        n_games, rating, beta);
 }
 "
-threaded = Dict("STAN_THREADS" => true)
-logistic_0 = StanModel("logistic0", stan_logistic_0; cpp_options = threaded)
-logistic_1 = StanModel("logistic1", stan_logistic_1; cpp_options = threaded)
+logistic_0 = StanModel("logistic0", stan_logistic_0)
+logistic_1 = StanModel("logistic1", stan_logistic_1)
 
 data = (N = size(rcd, 1), grainsize = 1, n_redcards = rcd.redCards,
         n_games = rcd.games, rating = rcd.rater1)

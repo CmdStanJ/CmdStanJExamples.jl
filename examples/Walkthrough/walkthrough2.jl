@@ -30,12 +30,12 @@ model {
 m6_1s = StanModel("m6.1s", stan6_1)
 data = (H = df.height, LL = df.leg_left, LR = df.leg_right, N = size(df, 1))
 
-fit1 = stan(m6_1s, Sample(delta = 0.85); data, num_chains = 4)
+fit1 = stan(m6_1s, Sample(delta = 0.85); data)
 ndf = DataFrame(fit1; nested = true)     # b as one 2-vector per draw
 ndf[1:10, :] |> display
 
 init = (a = 2.0, b = [1.0, 2.0], sigma = 1.0)
-fit2 = stan(m6_1s; data, init, num_chains = 4)
+fit2 = stan(m6_1s; data, init)
 
 stan_summary(fit2; print = true)         # stansummary's report
 post = DataFrame(fit2)                   # flat: b.1, b.2

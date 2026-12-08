@@ -21,7 +21,7 @@ pf = stan(m, Pathfinder(num_paths = 4); data, seed = 1)
 mean(stan_variable(pf, :theta)) |> display
 
 # One init per chain, drawn from the Pathfinder draws.
-fit = stan(m; data, init = pf, num_chains = 4, seed = 1)
+fit = stan(m; data, init = pf, seed = 1)
 
 @test mean(stan_variable(pf, :theta)) ≈ 0.33 atol = 0.1
 @test mean(stan_variable(fit, :theta)) ≈ 0.33 rtol = 0.2
