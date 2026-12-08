@@ -1,8 +1,8 @@
 # Funnel (Neal): a centered parameterization that samples badly, and the
-# non-centered one that fixes it. Compare divergences, ESS and R̂.
+# non-centered one that fixes it.
 #
-# v10's diagnose(sm) ran CmdStan's `bin/diagnose` utility; here the same
-# signals come from the sampler columns and stan_summary.
+# sampler_diagnostics makes the checks of CmdStan's `bin/diagnose` (v10's
+# diagnose(sm)) and returns them as values; print = true shows its report.
 using CmdstanJ, DataFrames, Statistics, Test
 
 diagnose_1 = "
@@ -31,20 +31,19 @@ model {
   x_raw ~ std_normal(); // implies x ~ normal(0, exp(y/2))
 }
 "
-function report(fit)
-    nt = namedtuple(fit)
-    s = DataFrame(stan_summary(fit))
-    row = s[s.name .== "y", [:name, :Mean, :ESS_bulk, :R_hat]]
-    row |> display
-    (divergent = sum(nt.divergent__), ess = row.ESS_bulk[1])
-end
-
 fit1 = stan(StanModel("diagnose_1", diagnose_1); num_chains = 4, seed = 1)
-r1 = report(fit1)
-fit2 = stan(StanModel("diagnose_2", diagnose_2); num_chains = 4, seed = 1)
-r2 = report(fit2)
-(centered = r1, noncentered = r2) |> display
+d1 = sampler_diagnostics(fit1; print = true)
+d1 |> display
 
-# The centered funnel mixes badly: far lower ESS for y, and usually divergences.
-@test r2.ess > 5 * r1.ess
-@test r2.divergent <= r1.divergent
+fit2 = stan(StanModel("diagnose_2", diagnose_2); num_chains = 4, seed = 1)
+d2 = sampler_diagnostics(fit2; print = true)
+d2 |> display
+
+# ESS of y in both, from stansummary
+ess(fit) = (s = DataFrame(stan_summary(fit)); s[s.name .== "y", :ESS_bulk][1])
+(centered = ess(fit1), noncentered = ess(fit2)) |> display
+
+@test !d1.ok
+@test "y" in d1.high_rhat
+@test d2.ok
+@test ess(fit2) > 5 * ess(fit1)

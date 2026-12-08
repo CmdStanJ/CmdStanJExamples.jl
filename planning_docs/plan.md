@@ -15,7 +15,7 @@ copies differed, the `test/` version's checks were kept. Sources and data only.
 | `Examples/Binomial`, `Binormal`, `EightSchools` | same | |
 | `Examples/Chimpanzees/chimpanzees.jl` | `Chimpanzees/chimpanzees.jl` | `:particles` dropped; chains 2 and 4 by filtering the `DataFrame` |
 | `Examples/Chimpanzees/chimpanzees_keyedarray.jl` | – | AxisKeys dropped |
-| `Examples/Diagnose/diagnose.jl` | `Diagnose/diagnose.jl` | no `bin/diagnose` wrapper: divergences, ESS, R̂ instead |
+| `Examples/Diagnose/diagnose.jl` | `Diagnose/diagnose.jl` | `diagnose(sm)` → `sampler_diagnostics(fit; print = true)` |
 | `Examples/Dyes/dyes.jl`, `dyes_2.jl` | `Dyes/dyes.jl` | merged: Dict and NamedTuple data give the same draws |
 | `Examples/LKJ/sr2_m14.6.jl` | `LKJ/sr2_m14.6.jl` | fixed `array[500] vector[2]` (v10 version did not run) |
 | `Examples/LKJ/test_LKJ.jl` | `LKJ/test_LKJ.jl` | `sigma` given `<lower=0>`; `sig_figs` via `OutputSettings` |
