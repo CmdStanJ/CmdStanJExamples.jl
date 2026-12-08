@@ -29,7 +29,7 @@ fit = stan(m; data = (n = 10, k = 5))
 
 Chains(fit) |> display
 
-post = namedtuple(fit)
+post = stan_variables(fit)
 @test post.postpredk isa Vector{Int}          # declared int
 @test mean(post.theta) ≈ 0.5 rtol = 0.1
 @test mean(post.postpredk) ≈ 5 rtol = 0.2

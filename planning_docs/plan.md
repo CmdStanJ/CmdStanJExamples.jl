@@ -21,7 +21,7 @@ copies differed, the `test/` version's checks were kept. Sources and data only.
 | `Examples/LKJ/test_LKJ.jl` | `LKJ/test_LKJ.jl` | `sigma` given `<lower=0>`; `sig_figs` via `OutputSettings` |
 | `Examples/RedCardsStudy/redcardstudy.jl` | `RedCardsStudy/redcardstudy.jl` | optional; Julia chains → `chains = :processes`, C++ chains → `num_threads` |
 | `Examples/RedCardsStudy/timings*.jl` | – | benchmarking scripts with saved results, not ported |
-| `Examples/WaffleDivorce/waffle_divorce.jl` | `WaffleDivorce/waffle_divorce.jl` | `:particles` → mean and sd from `namedtuple` |
+| `Examples/WaffleDivorce/waffle_divorce.jl` | `WaffleDivorce/waffle_divorce.jl` | `:particles` → mean and sd from `stan_variables` |
 | `Examples/Walkthrough/walkthrough1-3.jl` | `Walkthrough/` | walkthrough3 optional (GLMakie) |
 | `test/Examples/InferenceData` | `InferenceData/` | observed data merged with `from_namedtuple` |
 | `test/Examples/PosteriorDB` | `PosteriorDB/` | optional; now also samples the model |

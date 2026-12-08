@@ -39,7 +39,7 @@ fit2 = stan(m6_1s; data, init)
 
 stan_summary(fit2; print = true)         # stansummary's report
 post = DataFrame(fit2)                   # flat: b.1, b.2
-nt = namedtuple(fit2)                    # b is (4000, 2)
+nt = stan_variables(fit2)               # b is (4000, 2)
 nt.b |> size |> display
 b_mean = vec(mean(nt.b; dims = 1))
 b_mean |> display

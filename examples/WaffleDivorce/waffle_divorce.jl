@@ -38,7 +38,7 @@ generated quantities {
 m5_1s = StanModel("m5.1s", stan5_1)
 fit = stan(m5_1s; data)
 
-nt = namedtuple(fit)
+nt = stan_variables(fit)
 post = (a = nt.a, bA = nt.bA, sigma = nt.sigma)
 map(x -> (mean = mean(x), sd = std(x)), post) |> display
 

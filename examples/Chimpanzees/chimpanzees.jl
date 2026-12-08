@@ -41,7 +41,7 @@ mean.(eachcol(d24)) |> display
 
 # Start every chain at the same values.
 fit2 = stan(m6_1s; data, init = (a = 2.0, b = [1.0, 2.0], sigma = 1.0))
-nt = namedtuple(fit2)
+nt = stan_variables(fit2)
 vec(mean(nt.b; dims = 1)) |> display
 
 @test size(d24, 1) == 2000

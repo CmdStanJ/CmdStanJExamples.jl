@@ -5,7 +5,7 @@ is a plain script in `examples/` with `@test` checks of its results.
 
 | Folder | What it shows |
 |---|---|
-| `Bernoulli`, `Binomial`, `Binormal`, `EightSchools`, `Walkthrough` | basic sampling; results as `Chains`, `DataFrame` (flat or nested), `namedtuple`, `stan_summary` |
+| `Bernoulli`, `Binomial`, `Binormal`, `EightSchools`, `Walkthrough` | basic sampling; results as `Chains`, `DataFrame` (flat or nested), `stan_variables`, `stan_summary` |
 | `ARM`, `Chimpanzees`, `Dyes`, `LKJ`, `WaffleDivorce` | regression and multivariate models; data as `Dict` (String or Symbol keys) or `NamedTuple`; inits |
 | `Diagnose` | a badly sampling funnel against its non-centered version |
 | `InferenceData` | `inferencedata` with warmup, log likelihood, posterior predictive and observed data |
