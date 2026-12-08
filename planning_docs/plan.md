@@ -37,4 +37,4 @@ copies differed, the `test/` version's checks were kept. Sources and data only.
 ## Open
 
 * A PosteriorDB regression set across all methods (CmdstanJ phase 5).
-* Register alongside Stan.jl 11, or keep as an unregistered companion repo.
+* Register alongside CmdstanJ, or keep as an unregistered companion repo.
