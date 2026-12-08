@@ -1,0 +1,10 @@
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+/docs/build
+tmp
+Manifest.toml
+/.vscode
+.DS_Store
+RedCardData.csv
+/test/logs
