@@ -28,6 +28,7 @@ optional_reason(path) = (l = first(eachline(path)); startswith(l, "# optional:")
 
 # From the first test failure onwards, or else (an exception) the last lines.
 function print_log_excerpt(logfile; n = 40)
+    isfile(logfile) || return println("  (no log: the example failed before it started)")
     lines = readlines(logfile)
     first_fail = findfirst(l -> occursin(r"Test Failed at|Error During Test", l), lines)
     range = isnothing(first_fail) ? (max(1, length(lines) - n + 1):length(lines)) :
@@ -40,6 +41,8 @@ end
 run_example(path) = cd(() -> Base.include(Module(), path), dirname(path))
 
 if !(haskey(ENV, "CMDSTAN") || haskey(ENV, "JULIA_CMDSTAN_HOME"))
+    # On CI a missing CmdStan is a setup error, not a reason to skip.
+    get(ENV, "CI", "false") == "true" && error("CMDSTAN not set on CI")
     println("\nCMDSTAN or JULIA_CMDSTAN_HOME not set. Skipping the examples.")
 else
     verbose || mkpath(LogDir)
@@ -57,7 +60,8 @@ else
                     println("\n* $example *\n")
                     run_example(path)
                 else
-                    logfile = joinpath(LogDir, replace(example, "/" => "_", r"\.jl$" => ".log"))
+                    # Flat file name; `example` has `\` separators on Windows.
+                    logfile = joinpath(LogDir, replace(example, r"[/\\]" => "_", r"\.jl$" => ".log"))
                     println("* $example")
                     ok = false
                     try
