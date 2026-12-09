@@ -34,3 +34,7 @@ needs: GLMakie, PosteriorDB (run it in its own environment), or
 The unchanged v10 scripts are kept in
 `CmdstanJCompatibilityLayer/test/v10` as that package's tests. See
 [planning_docs/plan.md](planning_docs/plan.md) for how the examples map to v10.
+
+## License
+
+MIT, see [LICENSE.md](LICENSE.md).
