@@ -1,5 +1,5 @@
 # ARM chapter 3: kid's test score on mother's high school and IQ.
-using CmdstanJ, DataFrames, Statistics, Test
+using CmdStanJ, DataFrames, Statistics, Test
 
 kid = "
 data {

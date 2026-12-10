@@ -1,11 +1,11 @@
 """
-    CmdstanJExamples
+    CmdStanJExamples
 
-The Stan.jl v10 examples, rewritten for [CmdstanJ](https://github.com/StanJulia/CmdstanJ).
+The Stan.jl v10 examples, rewritten for [CmdStanJ](https://github.com/StanJulia/CmdStanJ).
 Each example is a script in `examples/`; [`examples`](@ref) lists them and
-[`example_path`](@ref) finds one. `Pkg.test("CmdstanJExamples")` runs them all.
+[`example_path`](@ref) finds one. `Pkg.test("CmdStanJExamples")` runs them all.
 """
-module CmdstanJExamples
+module CmdStanJExamples
 
 export examples, example_path, data_path
 

@@ -1,6 +1,6 @@
-# CmdstanJExamples
+# CmdStanJExamples
 
-The Stan.jl v10 examples, rewritten for [CmdstanJ](../CmdstanJ). Each example
+The Stan.jl v10 examples, rewritten for [CmdStanJ](../CmdStanJ). Each example
 is a plain script in `examples/` with `@test` checks of its results.
 
 | Folder | What it shows |
@@ -32,7 +32,7 @@ needs: GLMakie, PosteriorDB (run it in its own environment), or
 `RedCardData.csv` (32 MB, copy it from Stan.jl's `Examples/RedCardsStudy`).
 
 The unchanged v10 scripts are kept in
-`CmdstanJCompatibilityLayer/test/v10` as that package's tests. See
+`CmdStanJCompatibilityLayer/test/v10` as that package's tests. See
 [planning_docs/plan.md](planning_docs/plan.md) for how the examples map to v10.
 
 ## License

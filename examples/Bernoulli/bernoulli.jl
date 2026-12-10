@@ -1,5 +1,5 @@
 # Bernoulli: the "hello world" of Stan, read back in several forms.
-using CmdstanJ, DataFrames, MCMCChains, Statistics, Test
+using CmdStanJ, DataFrames, MCMCChains, Statistics, Test
 
 bernoulli = "
 data {

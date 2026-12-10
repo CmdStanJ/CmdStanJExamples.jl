@@ -1,6 +1,6 @@
-# CmdstanJExamples: plan and v10 mapping
+# CmdStanJExamples: plan and v10 mapping
 
-Part of CmdstanJ phase 5 (see `CmdstanJ/planning_docs/plan.md`). Ported from
+Part of CmdStanJ phase 5 (see `CmdStanJ/planning_docs/plan.md`). Ported from
 Stan.jl v10.9.0 (commit `c800272`): the union of `Examples/`,
 `Examples-Stan-Methods/` and the example copies under `test/`. Where the two
 copies differed, the `test/` version's checks were kept. Sources and data only.
@@ -32,9 +32,9 @@ copies differed, the `test/` version's checks were kept. Sources and data only.
 | `Examples-Stan-Methods/StanQuap/howell1.jl` | `Methods/Quap/howell1.jl` | `stan_quap` → `quap` |
 | `Examples-Stan-Methods/Variational` | `Methods/Variational` | |
 | – | `Methods/Pathfinder` | new: Pathfinder, then its draws as inits |
-| `Examples-Test-Cases/*`, `test/Examples-Test-Cases/*` | CmdstanJ `test/input_cases.jl` | tests, not examples |
+| `Examples-Test-Cases/*`, `test/Examples-Test-Cases/*` | CmdStanJ `test/input_cases.jl` | tests, not examples |
 
 ## Open
 
-* A PosteriorDB regression set across all methods (CmdstanJ phase 5).
-* Register alongside CmdstanJ, or keep as an unregistered companion repo.
+* A PosteriorDB regression set across all methods (CmdStanJ phase 5).
+* Register alongside CmdStanJ, or keep as an unregistered companion repo.

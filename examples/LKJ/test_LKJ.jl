@@ -1,5 +1,5 @@
 # A covariance matrix two ways: corr_matrix with lkj_corr, and its Cholesky factor.
-using CmdstanJ, DataFrames, Distributions, LinearAlgebra, Statistics, Test
+using CmdStanJ, DataFrames, Distributions, LinearAlgebra, Statistics, Test
 
 Omega = [1 0.3 0.2; 0.3 1 0.1; 0.2 0.1 1]
 sigma = [1, 2, 3]

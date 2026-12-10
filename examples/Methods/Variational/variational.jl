@@ -1,5 +1,5 @@
 # Variational (ADVI): an approximate posterior.
-using CmdstanJ, DataFrames, Statistics, Test
+using CmdStanJ, DataFrames, Statistics, Test
 
 bernoulli = "
 data {

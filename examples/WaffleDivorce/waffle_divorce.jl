@@ -1,5 +1,5 @@
 # Statistical Rethinking m5.1: divorce rate on median age at marriage.
-using CmdstanJ, CSV, CmdstanJExamples, DataFrames, MCMCChains, Statistics, StatsBase, Test
+using CmdStanJ, CSV, CmdStanJExamples, DataFrames, MCMCChains, Statistics, StatsBase, Test
 
 df = CSV.read(data_path("WaffleDivorce.csv"), DataFrame)
 df.D = zscore(df.Divorce)

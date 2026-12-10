@@ -1,6 +1,6 @@
-# optional: needs PosteriorDB; run it in an environment with PosteriorDB, CmdstanJ and DataFrames
+# optional: needs PosteriorDB; run it in an environment with PosteriorDB, CmdStanJ and DataFrames
 # Run a posteriordb model and compare with its reference posterior.
-using CmdstanJ, DataFrames, PosteriorDB, Statistics, Test
+using CmdStanJ, DataFrames, PosteriorDB, Statistics, Test
 
 pdb = PosteriorDB.database()
 post = PosteriorDB.posterior(pdb, "eight_schools-eight_schools_centered")

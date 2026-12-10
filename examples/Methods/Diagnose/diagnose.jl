@@ -1,5 +1,5 @@
 # Diagnose: compare the model's gradients with finite differences.
-using CmdstanJ, DataFrames, Test
+using CmdStanJ, DataFrames, Test
 
 bernoulli = "
 data {

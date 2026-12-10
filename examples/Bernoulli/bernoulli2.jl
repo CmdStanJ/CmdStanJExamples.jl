@@ -1,9 +1,9 @@
 # One compiled model, two runs with different settings.
 #
 # In Stan.jl v10 a second run overwrote the first one's files unless the
-# model was copied to a new tmpdir. In CmdstanJ every run gets its own files
+# model was copied to a new tmpdir. In CmdStanJ every run gets its own files
 # (`<name>_sample_run<k>_<chain>.csv`), so both results stay readable.
-using CmdstanJ, DataFrames, Statistics, Test
+using CmdStanJ, DataFrames, Statistics, Test
 
 bernoulli = "
 data {

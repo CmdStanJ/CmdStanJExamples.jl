@@ -1,5 +1,5 @@
 # Walkthrough 1: run a model and look at the draws as a DataFrame.
-using CmdstanJ, DataFrames, Statistics, Test
+using CmdStanJ, DataFrames, Statistics, Test
 
 bernoulli = "
 data {

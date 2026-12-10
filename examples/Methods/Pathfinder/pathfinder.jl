@@ -1,5 +1,5 @@
 # Pathfinder: fast approximate draws, then used to start the sampler.
-using CmdstanJ, Statistics, Test
+using CmdStanJ, Statistics, Test
 
 bernoulli = "
 data {

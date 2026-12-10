@@ -1,5 +1,5 @@
 # Walkthrough 2: simulated data, inits, and the ways to read results.
-using CmdstanJ, DataFrames, Distributions, Statistics, Test
+using CmdStanJ, DataFrames, Distributions, Statistics, Test
 
 N = 100
 df = DataFrame(height = rand(Normal(10, 2), N), leg_prop = rand(Uniform(0.4, 0.5), N))

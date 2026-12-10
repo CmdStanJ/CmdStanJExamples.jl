@@ -3,7 +3,7 @@
 #
 # sampler_diagnostics makes the checks of CmdStan's `bin/diagnose` (v10's
 # diagnose(sm)) and returns them as values; print = true shows its report.
-using CmdstanJ, DataFrames, Statistics, Test
+using CmdStanJ, DataFrames, Statistics, Test
 
 diagnose_1 = "
 parameters {

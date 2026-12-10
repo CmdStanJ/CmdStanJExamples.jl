@@ -1,5 +1,5 @@
 # Statistical Rethinking m14.6: an instrumental variable with a correlation matrix.
-using CmdstanJ, DataFrames, Distributions, Statistics, StatsBase, Test
+using CmdStanJ, DataFrames, Distributions, Statistics, StatsBase, Test
 
 N = 500
 U_sim = rand(Normal(), N)
