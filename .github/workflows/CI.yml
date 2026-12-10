@@ -38,7 +38,7 @@ jobs:
           path: CmdstanJExamples
       - uses: actions/checkout@v4
         with:
-          repository: CmdstanJ/CmdstanJ
+          repository: CmdstanJ/CmdstanJ.jl
           ref: main
           path: CmdstanJ
 
