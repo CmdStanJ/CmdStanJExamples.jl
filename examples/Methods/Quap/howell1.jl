@@ -1,6 +1,6 @@
 # quap: a quadratic (Laplace) approximation at the posterior mode,
 # Statistical Rethinking m4.1. Replaces StanQuap.jl's stan_quap.
-using CmdStanJ, CmdStanJExamples, CSV, DataFrames, Statistics, Test
+using CmdStan, CmdStanExamples, CSV, DataFrames, Statistics, Test
 
 df = CSV.read(data_path("Howell1.csv"), DataFrame)
 df = filter(row -> row.age >= 18, df)

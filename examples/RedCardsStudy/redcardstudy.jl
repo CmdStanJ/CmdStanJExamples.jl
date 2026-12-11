@@ -3,7 +3,7 @@
 #
 # Compares one process per chain with CmdStan's own chains and C++ threads
 # (models are built with STAN_THREADS by default).
-using CmdStanJ, CSV, DataFrames, Statistics, Test
+using CmdStan, CSV, DataFrames, Statistics, Test
 
 rcd = CSV.read(joinpath(@__DIR__, "RedCardData.csv"), DataFrame; missingstring = "NA")
 rcd = dropmissing(rcd, :rater1)

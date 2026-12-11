@@ -2,7 +2,7 @@
 #
 # The folders searched by #include are given with `include_paths`; a model
 # read from a .stan file also searches that file's folder.
-using CmdStanJ, Statistics, Test
+using CmdStan, Statistics, Test
 
 shared_file = "shared_funcs.stan"
 bernoulli = "

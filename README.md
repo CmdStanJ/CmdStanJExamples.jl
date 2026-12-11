@@ -1,6 +1,6 @@
-# CmdStanJExamples
+# CmdStanExamples
 
-The Stan.jl v10 examples, rewritten for [CmdStanJ](../CmdStanJ). Each example
+The Stan.jl v10 examples, rewritten for [CmdStan.jl](../CmdStan). Each example
 is a plain script in `examples/` with `@test` checks of its results.
 
 | Folder | What it shows |
@@ -24,15 +24,15 @@ Run them all as tests (needs `CMDSTAN` or `JULIA_CMDSTAN_HOME`):
 julia --project=. test/runtests.jl
 ```
 
-Each example's output goes to `test/logs/`; set `CMDSTANJ_EXAMPLES_VERBOSE=true`
-to print it, `CMDSTANJ_EXAMPLES=Bernoulli,LKJ` to run a subset, and
-`CMDSTANJ_EXAMPLES_ALL=true` to include the optional examples. An example is
+Each example's output goes to `test/logs/`; set `CMDSTAN_EXAMPLES_VERBOSE=true`
+to print it, `CMDSTAN_EXAMPLES=Bernoulli,LKJ` to run a subset, and
+`CMDSTAN_EXAMPLES_ALL=true` to include the optional examples. An example is
 optional when its first line starts with `# optional:`, which says what it
 needs: GLMakie, PosteriorDB (run it in its own environment), or
 `RedCardData.csv` (32 MB, copy it from Stan.jl's `Examples/RedCardsStudy`).
 
 The unchanged v10 scripts are kept in
-`CmdStanJCompatibilityLayer/test/v10` as that package's tests. See
+`CmdStanCompatibilityLayer/test/v10` as that package's tests. See
 [planning_docs/plan.md](planning_docs/plan.md) for how the examples map to v10.
 
 ## License

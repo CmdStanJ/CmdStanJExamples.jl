@@ -1,5 +1,5 @@
 # A model without data: draws from a bivariate normal.
-using CmdStanJ, MCMCChains, Statistics, Test
+using CmdStan, MCMCChains, Statistics, Test
 
 binormal = "
 transformed data {

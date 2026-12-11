@@ -1,11 +1,11 @@
-name = "CmdStanJExamples"
+name = "CmdStanExamples"
 uuid = "c5cc7e5b-60b2-4f0b-b3fc-a31ebce5980a"
 version = "0.1.0"
 authors = ["Rob J Goedman <goedman@icloud.com>"]
 
 [deps]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
-CmdStanJ = "0832ab64-aa0c-4b62-b9e6-ede8605b2ada"
+CmdStan = "593b3428-ca2f-500c-ae53-031589ec8ddd"
 DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
 Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
 InferenceObjects = "b5cf5a8d-e756-4ee3-b014-01d49d192c00"
@@ -17,11 +17,11 @@ StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [sources]
-CmdStanJ = {path = "../CmdStanJ"}
+CmdStan = {path = "../CmdStan"}
 
 [compat]
 CSV = "0.10, 1"
-CmdStanJ = "0.1"
+CmdStan = "7"
 DataFrames = "1"
 Distributions = "0.25"
 InferenceObjects = "0.4"

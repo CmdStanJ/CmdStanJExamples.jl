@@ -1,24 +1,24 @@
-# Run every CmdStanJ example as a test.
+# Run every CmdStan.jl example as a test.
 #
 # Each example runs in its own module, in its own testset, so a failing
 # example does not stop the others. Output goes to test/logs/<example>.log and
 # one line per example is printed; on failure the relevant part of the log is
 # shown. Environment variables:
 #
-#   CMDSTANJ_EXAMPLES_VERBOSE=true   print all example output instead
-#   CMDSTANJ_EXAMPLES_ALL=true       also run the examples marked optional
-#   CMDSTANJ_EXAMPLES=Bernoulli,LKJ  only run examples whose path contains one of these
+#   CMDSTAN_EXAMPLES_VERBOSE=true   print all example output instead
+#   CMDSTAN_EXAMPLES_ALL=true       also run the examples marked optional
+#   CMDSTAN_EXAMPLES=Bernoulli,LKJ  only run examples whose path contains one of these
 #
 # An example is optional when its first line starts with `# optional:` (it
 # needs a package outside this project, a large data file, or a long run).
 
-using CmdStanJExamples, Test
+using CmdStanExamples, Test
 
 flag(name) = lowercase(get(ENV, name, "false")) in ("true", "1", "yes")
 
-verbose = flag("CMDSTANJ_EXAMPLES_VERBOSE")
-run_all = flag("CMDSTANJ_EXAMPLES_ALL")
-only = filter(!isempty, split(get(ENV, "CMDSTANJ_EXAMPLES", ""), ','))
+verbose = flag("CMDSTAN_EXAMPLES_VERBOSE")
+run_all = flag("CMDSTAN_EXAMPLES_ALL")
+only = filter(!isempty, split(get(ENV, "CMDSTAN_EXAMPLES", ""), ','))
 
 TestDir = @__DIR__
 LogDir = joinpath(TestDir, "logs")
@@ -46,7 +46,7 @@ if !(haskey(ENV, "CMDSTAN") || haskey(ENV, "JULIA_CMDSTAN_HOME"))
     println("\nCMDSTAN or JULIA_CMDSTAN_HOME not set. Skipping the examples.")
 else
     verbose || mkpath(LogDir)
-    @testset "CmdStanJ examples" verbose = true begin
+    @testset "CmdStan.jl examples" verbose = true begin
         for example in examples()
             isempty(only) || any(o -> occursin(o, example), only) || continue
             path = example_path(example)

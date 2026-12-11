@@ -3,7 +3,7 @@
 # v10's stan_generate_quantities(sm, chain) took one chain of the last run.
 # Here GenerateQuantities(fitted_params = fit) takes all chains of a result
 # (or chosen CSV files) and one CmdStan process handles them.
-using CmdStanJ, DataFrames, Statistics, Test
+using CmdStan, DataFrames, Statistics, Test
 
 gq = "
 data {

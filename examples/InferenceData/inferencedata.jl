@@ -1,6 +1,6 @@
 # Eight schools as an InferenceObjects.InferenceData, with warmup, log
 # likelihood, posterior predictive and observed data groups.
-using CmdStanJ, DataFrames, InferenceObjects, Test
+using CmdStan, DataFrames, InferenceObjects, Test
 
 stan_schools = """
 data {

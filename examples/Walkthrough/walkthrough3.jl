@@ -1,6 +1,6 @@
 # optional: needs GLMakie in the active environment
 # Walkthrough 3: plot the posterior of theta.
-using CmdStanJ, GLMakie
+using CmdStan, GLMakie
 
 bernoulli = "
 data {

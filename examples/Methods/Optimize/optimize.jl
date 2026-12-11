@@ -1,5 +1,5 @@
 # Optimize: the posterior mode, with and without the saved iterations.
-using CmdStanJ, Test
+using CmdStan, Test
 
 bernoulli = "
 data {

@@ -7,7 +7,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: '0 6 * * 1'      # weekly: catches changes on CmdStanJ's main
+    - cron: '0 6 * * 1'      # weekly: catches changes on CmdStan.jl's main
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -31,16 +31,16 @@ jobs:
     env:
       CMDSTAN: ${{ github.workspace }}/.cmdstan/cmdstan-${{ matrix.cmdstan }}
     steps:
-      # Project.toml takes CmdStanJ from ../CmdStanJ ([sources]; it is not
+      # Project.toml takes CmdStan.jl from ../CmdStan ([sources]; it is not
       # registered yet), so both repos are checked out side by side.
       - uses: actions/checkout@v4
         with:
-          path: CmdStanJExamples
+          path: CmdStanExamples
       - uses: actions/checkout@v4
         with:
-          repository: CmdStanJ/CmdStanJ.jl
+          repository: StanJulia/CmdStan.jl
           ref: main
-          path: CmdStanJ
+          path: CmdStan
 
       # CmdStan: built from the release tarball once per OS and version, then cached.
       - name: Restore CmdStan
@@ -72,13 +72,13 @@ jobs:
       - uses: julia-actions/cache@v2
       - uses: julia-actions/julia-buildpkg@v1
         with:
-          project: CmdStanJExamples
+          project: CmdStanExamples
       - uses: julia-actions/julia-runtest@v1
         with:
-          project: CmdStanJExamples
+          project: CmdStanExamples
       - name: Upload example logs
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: logs-${{ matrix.os }}-julia-${{ matrix.julia }}
-          path: CmdStanJExamples/test/logs
+          path: CmdStanExamples/test/logs

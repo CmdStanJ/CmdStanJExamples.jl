@@ -1,5 +1,5 @@
 # Dyes (BUGS): matrix data, given as a Dict with Symbol keys and as a NamedTuple.
-using CmdStanJ, MCMCChains, Statistics, Test
+using CmdStan, MCMCChains, Statistics, Test
 
 dyes = "
 data {

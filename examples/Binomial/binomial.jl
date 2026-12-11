@@ -1,5 +1,5 @@
 # Inferring a rate, with prior and posterior predictive draws.
-using CmdStanJ, MCMCChains, Statistics, Test
+using CmdStan, MCMCChains, Statistics, Test
 
 binomial = "
 data {

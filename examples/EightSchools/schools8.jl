@@ -1,5 +1,5 @@
 # Eight schools, non-centered.
-using CmdStanJ, DataFrames, MCMCChains, Statistics, Test
+using CmdStan, DataFrames, MCMCChains, Statistics, Test
 
 eightschools = "
 data {
