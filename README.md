@@ -1,6 +1,6 @@
 # CmdStanExamples
 
-The Stan.jl v10 examples, rewritten for [CmdStan.jl](../CmdStan). Each example
+The Stan.jl v10 examples, rewritten for [CmdStan.jl](https://github.com/StanJulia/CmdStan.jl). Each example
 is a plain script in `examples/` with `@test` checks of its results.
 
 | Folder | What it shows |

@@ -7,7 +7,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: '0 6 * * 1'      # weekly: catches changes on CmdStan.jl's main
+    - cron: '0 6 * * 1'      # weekly: catches new releases of CmdStan.jl
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -26,21 +26,14 @@ jobs:
         cmdstan: ['2.40.0']
         include:
           - os: ubuntu-latest
-            julia: '1.11'          # oldest supported ([sources] needs 1.11)
+            julia: '1.11'          # oldest supported
             cmdstan: '2.40.0'
     env:
       CMDSTAN: ${{ github.workspace }}/.cmdstan/cmdstan-${{ matrix.cmdstan }}
     steps:
-      # Project.toml takes CmdStan.jl from ../CmdStan ([sources]; it is not
-      # registered yet), so both repos are checked out side by side.
       - uses: actions/checkout@v4
         with:
           path: CmdStanExamples
-      - uses: actions/checkout@v4
-        with:
-          repository: StanJulia/CmdStan.jl
-          ref: main
-          path: CmdStan
 
       # CmdStan: built from the release tarball once per OS and version, then cached.
       - name: Restore CmdStan
